@@ -1,18 +1,12 @@
-# Airoh Template: Reproducible Pipelines Made Simple
+# A (myst) book of Friends scene
 
-_why don't you have a cup of relaxing jasmine tea?_
-
-This repository provides a minimal, modular, and **fully reproducible** template for scientific workflows. Built on the [`invoke`](https://www.pyinvoke.org/) task runner, [datalad](https://www.datalad.org/) for data management as well as containerization tools (Docker or Apptainer), it lets you go from clean clone to output figures with just a few commands.
-
-The logic is powered by [`airoh`](https://pypi.org/project/airoh/), a lightweight, pip-installable Python package of reusable `invoke` tasks. This repository runs small analyses just to demonstrate how the `airoh-template` works. It should be easy to adapt to a variety of other projects.
-
-⚠️ **Status**: This template is in its early days. Expect rapid iteration and changes.
-
+This repository builds a book representing all scenes in the first seven seasons of the friends TV show. For each scene, a short video is made available along with the captions of that scene.
+ 
 ---
 
 ## ✨ TL;DR:
 
-This repository is a [GitHub template](https://github.com/airoh-pipeline/airoh-template/generate). Click **“Use this template”** to create your own analysis project.
+To reproduce this project:
 ```bash
 pip install -r setup.txt
 invoke setup
@@ -70,7 +64,7 @@ This will save your image to a `.tar.gz` archive that can later be loaded with `
 
 ```
 bash
-invoke docker-setup 
+invoke docker-setup
 ```
 Note that the name of the docker image is configured through `invoke.yml`.
 
@@ -188,7 +182,7 @@ Use `invoke --list` or `invoke --help <task>` for descriptions and usage.
 - Build: invoke docker-build
 - Archive: invoke docker-archive
 - Run: invoke docker-run --task run
-- Setup from archive: invoke docker-setup 
+- Setup from archive: invoke docker-setup
 
 ---
 
@@ -201,4 +195,3 @@ Submit an issue or PR on [`airoh`](https://github.com/SIMEXP/airoh).
 ## Philosophy
 
 Inspired by Uncle Iroh from *Avatar: The Last Airbender*, `airoh` aims to bring simplicity, reusability, and clarity to research infrastructure — one well-structured task at a time. It is meant to support a concrete implementation of the [YODA principles](https://handbook.datalad.org/en/latest/basics/101-127-yoda.html).
-

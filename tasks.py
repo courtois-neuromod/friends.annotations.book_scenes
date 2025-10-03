@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 from invoke import task
-from airoh.containers import docker_run, docker_build, docker_archive, docker_setup 
+from airoh.containers import docker_run, docker_build, docker_archive, docker_setup
 
 @task
 def setup(c):
@@ -13,12 +13,20 @@ def setup(c):
     print(f"✨ Setup complete!")
 
 @task
-def fetch(c):
+def checkout_data(c):
+    from airoh.utils import ensure_submodule
+    datasets = c.config.get("datasets", {})
+    for name in datasets:
+        ensure_submodule(c, Path(datasets[name]))
+    print("✨ checked out all dataset submodules")
+
+@task
+def fetch_scenes(c):
     """
-    Retrieve all data assets.
+    Retrieve scene data assets.
     """
-    from airoh.datalad import import_file
-    import_file(c, "papers")
+    from airoh.datalad import get_data
+    get_data(c, "friends.annotations_scenes")
 
 @task
 def run_simulation(c):
@@ -55,4 +63,3 @@ def clean(c):
     from airoh.utils import clean_folder
     clean_folder(c, "output_data_dir", "*.png")
     clean_folder(c, "output_data_dir", "*.csv")
-

@@ -1,12 +1,12 @@
-# 📁 Output Data Contents
+# 📁 Friends scenes
 
-Once the pipeline is run, this folder will contain the following:
+Documentation website of a collection of manual scene segmentations of the first seven seasons of the Friends TV show, manually segmented by the Courtois NeuroMod team. This website is not meant for public release, as it contains copyrighted material, but can be built locally for quality control purposes.
 
-- `simulation_output.csv` — simulated data table with random values.
-- `scatter.png` — a plot of the simulated data.
-- `authors.csv` — a list of authors from papers found in a spreadsheet retrieved from figshare.
+## Content
+Each episode of each series has been split into two parts (`a` and `b`). Season `XX` Episode `YY` part `z` is referred to as `sXXeYYz`. For example the episode `7` of season `3` part `b` is called `s07e03b`. Each half episode has its own page
 
-📝 Note: csv and png files in this folder are **ignored by Git** (see `.gitignore`), so outputs won't be tracked by default.
-
-💡 If you need to track large or versioned outputs, consider using [DataLad](https://www.datalad.org/) instead.
-
+## ✨ Contributors:
+* Maryse Lapierre - scene segmentations and annotations; quality control;
+* Jen-i Chen - scene segmentations and annotations; quality control;
+* Lune Bellec - visualisation; quality control;
+* Marie St-Laurent - design; supervision; scene segmentations and annotations; quality control;
